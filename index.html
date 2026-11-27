@@ -3,19 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://a0.muscache.com https://shymbulakhotel.com https://qazaqauyl.com https://cf.bstatic.com https://i.travelapi.com https://ak-d.tripcdn.com https://www.ahstatic.com; connect-src 'self' https://api.open-meteo.com; base-uri 'none'; form-action 'none'">
-  <title>Winter Passage</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="แผนทริปฤดูหนาวคาซัคสถานและคีร์กีซสถาน">
+  <title>Winter Passage · แพลนทริปฤดูหนาว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/shymbulak.jpg">
   <link rel="stylesheet" href="style.css">
-  <script src="unlock.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="trip-extras.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
-<body class="locked">
-  <main class="lock-screen" aria-labelledby="lock-title">
-    <span class="brand-mark" aria-hidden="true">✳</span>
-    <h1 id="lock-title">Winter Passage</h1>
-    <p id="lock-status" role="status">เปิดแพลนผ่านลิงก์ส่วนตัวที่ได้รับ</p>
-  </main>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Winter Passage หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span><strong>Winter Passage</strong><small>Central Asia · 2026–27</small></span>
+      </a>
+      <nav class="side-nav" aria-label="เมนูทริป">
+        <a href="#home" data-view="home"><span data-icon="home"></span><span class="nav-label">ภาพรวม</span></a>
+        <a href="#plan" data-view="plan"><span data-icon="calendar"></span><span class="nav-label">แพลนรายวัน</span></a>
+        <a href="#stays" data-view="stays"><span data-icon="bed"></span><span class="nav-label">ที่พัก</span></a>
+        <a href="#transport" data-view="transport"><span data-icon="car"></span><span class="nav-label">การเดินทาง</span></a>
+        <a href="#budget" data-view="budget"><span data-icon="wallet"></span><span class="nav-label">ค่าใช้จ่าย</span></a>
+        <a href="#checklist" data-view="checklist"><span data-icon="check"></span><span class="nav-label">ก่อนเดินทาง</span></a>
+      </nav>
+      <div class="side-footer"><span>เวลาในแพลนเป็นเวลาท้องถิ่น</span><a href="https://docs.google.com/spreadsheets/d/1RAgqwfH_riNw7oGzKB1IEK9vBWicQqLr8hypPB2cAbc/edit" target="_blank" rel="noopener">เปิดชีตต้นฉบับ</a></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <span id="crumb">ภาพรวมทริป</span>
+        <div class="top-controls">
+          <span class="top-date">18 ธ.ค. 2026 – 3 ม.ค. 2027</span>
+          <select id="site-language" aria-label="ภาษา / Language"><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option></select>
+        </div>
+      </header>
+      <div id="view"></div>
+      <noscript>เปิด JavaScript เพื่อดูแผนรายวันและพยากรณ์อากาศ</noscript>
+      <footer class="footer"><span>Winter Passage</span><a href="#credits">ที่มาภาพและข้อมูล</a></footer>
+    </main>
+  </div>
 </body>
 </html>
