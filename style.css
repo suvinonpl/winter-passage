@@ -39,3 +39,201 @@
 .wx-basis {align-self:end;margin-top:.4rem;color:#f0f7fc;font-size:.78rem;line-height:1.35}
 .locked{min-height:100svh;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at top,#d0e6f6,#f3f8fc 75%)}.lock-screen{width:min(100%,420px);padding:36px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 50px #173a5523}.lock-screen h1{margin:.9rem 0 .55rem;font-size:2rem;letter-spacing:-.05em}.lock-screen p{color:var(--slate)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Trip overview, property cards and day-by-day transfers. */
+.top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#site-language {
+  min-height: 36px;
+  padding: .26rem .46rem .26rem .65rem;
+  border: 1px solid #b9d2e4;
+  border-radius: 8px;
+  background: #f9fcff;
+  color: #174667;
+  font-weight: 800;
+  cursor: pointer;
+}
+.route-map {
+  margin: 0;
+  padding: clamp(10px,2.2vw,23px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #f8fbff;
+}
+.route-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.map-base { fill: #e2ebf3; }
+.map-land { stroke: #afc5d7; stroke-width: 1.2; stroke-linejoin: round; }
+.map-land.kazakhstan { fill: #e9f5ff; }
+.map-land.kyrgyzstan { fill: #e9f0f8; }
+.map-land.china { fill: #dce6ee; }
+.map-lake { fill: #a3d3eb; stroke: #77b1d1; stroke-width: 1; }
+.map-region {
+  fill: #56728a;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-anchor: middle;
+}
+.map-line,.map-return,.map-halo {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.map-halo { stroke: #f8fdff; stroke-width: 9; }
+.map-line { stroke: #176895; stroke-width: 4.5; }
+.map-return { stroke: #4c657a; stroke-width: 3.5; stroke-dasharray: 8 8; }
+.map-stop circle { fill: #134c72; stroke: #f8fdff; stroke-width: 2; }
+.map-stop:hover circle,.map-stop:focus-visible circle { fill: #287ca8; stroke: #14324a; }
+.map-number,.map-label { font-size: 16px; font-weight: 800; }
+.map-number { fill: white; text-anchor: middle; }
+.map-label {
+  fill: #132d44;
+  stroke: #f5fcff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.route-map figcaption,.map-flights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  margin: 11px 0;
+  color: #3a586f;
+  font-size: .8rem;
+}
+.route-map figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
+.route-map figcaption i { width: 17px; border-top: 3px solid #176895; }
+.route-map figcaption i.dashed { border-top: 2px dashed #4c657a; }
+.route-map figcaption small { font-size: inherit; margin-left: auto; }
+.map-stops {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+.map-stops a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 100%;
+  padding: .55rem .6rem;
+  border: 1px solid #d8e7f1;
+  border-radius: 9px;
+  background: #eef6fc;
+}
+.map-stops a:hover { background: #dfedf7; }
+.map-stops b,.map-stops small { display: block; }
+.map-stops b { font-size: .83rem; line-height: 1.25; }
+.map-stops small { font-size: .72rem; margin-top: 2px; }
+.stop-number {
+  flex: 0 0 23px;
+  display: grid;
+  place-items: center;
+  height: 23px;
+  border-radius: 50%;
+  background: #174f74;
+  color: white;
+  font-size: .72rem;
+  font-weight: 800;
+}
+.map-flights { margin-bottom: 0; }
+.map-flights a { color: var(--blue); font-weight: 800; }
+.map-flights a:hover { text-decoration: underline; }
+
+.stay-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); }
+.stay-card { overflow: hidden; padding: 0; }
+.stay-photo {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(145deg,#dcecf7,#b1cde1);
+  color: #214c6b;
+}
+.stay-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stay-photo span {
+  position: absolute;
+  inset: auto 9px 9px auto;
+  padding: .16rem .51rem;
+  border-radius: 6px;
+  background: #142e45df;
+  color: white;
+  font-size: .72rem;
+  font-weight: 800;
+}
+.stay-photo:hover span { background: #174b70; }
+.stay-content { padding: 15px 16px 17px; }
+.stay-card h2 { margin: .22rem 0 .45rem; }
+.stay-dates { color: #35536b; font-size: .87rem; margin: 0 0 .45rem; }
+.stay-summary { margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--border); }
+.stay-summary summary { color: var(--blue); cursor: pointer; font-weight: 800; font-size: .89rem; }
+.stay-links { margin-top: 7px; font-size: .82rem; }
+
+.transport-timeline { list-style: none; margin: 0; padding: 0; }
+.transport-timeline > li {
+  --date-width: 85px;
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0,1fr);
+  position: relative;
+  gap: 25px;
+  padding-bottom: 13px;
+}
+.transport-timeline > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 22px;
+  bottom: -22px;
+  left: calc(var(--date-width) + 10px);
+  border-left: 2px solid #c1d8e8;
+}
+.transport-timeline > li::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: calc(var(--date-width) + 5px);
+  width: 8px;
+  height: 8px;
+  border: 2px solid #f8fbfd;
+  border-radius: 50%;
+  background: #28719b;
+}
+.transport-timeline time {
+  padding-top: 14px;
+  text-align: right;
+  color: var(--blue);
+  font-size: .91rem;
+  font-weight: 800;
+}
+.transport-timeline .transport-card { min-width: 0; }
+.transport-timeline h2 { margin: 0 0 .57rem; font-size: 1.18rem; line-height: 1.38; }
+.transport-timeline .section-link { display: inline-block; margin-top: .52rem; font-size: .82rem; }
+.leg-arrow { color: #4a7191; font-weight: 800; }
+@media(max-width:1050px) {
+  .map-stops { grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); }
+}
+@media(max-width:710px) {
+  .top-controls { gap: 5px; }
+  .route-map figcaption small { margin-left: 0; }
+  .map-stops { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .map-region { font-size: 21px; }
+  .map-label { font-size: 19px; }
+  .transport-timeline > li { --date-width: 53px; gap: 21px; }
+  .transport-timeline time { font-size: .8rem; }
+  .transport-timeline .transport-card { padding: 12px; }
+  .transport-timeline h2 { font-size: 1.05rem; }
+}
+@media(max-width:365px) {
+  .top-controls .top-date { display: none; }
+}
