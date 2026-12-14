@@ -211,18 +211,80 @@
     const next = days.slice(start,start+5);
     const other = days.filter(d=>!next.includes(d));
     return `<section class="hero" aria-labelledby="hero-title">${photo('ski','eager')}<div class="hero-content"><div class="kicker">Winter in Central Asia</div><h1 id="hero-title">Winter<span>Passage.</span></h1><p>${tr('คาซัคสถานและคีร์กีซสถาน จากยอดเขา Shymbulak ผ่านทะเลสาบ Issyk-Kul กลับมาเคานต์ดาวน์ที่ Almaty','From the slopes of Shymbulak through Issyk-Kul in Kyrgyzstan, then back to Almaty for New Year’s Eve.')}</p><div class="hero-actions"><a class="button white" href="#plan/${dateFocus().date}">${icon('calendar')} ${tr('แพลนรายวัน','Daily plan')}</a><a class="button outline" href="#stays">${tr('ดูที่พัก','See stays')}</a></div></div><a class="hero-credit" href="#credits">Shymbulak · Matti Blume</a></section>
+    <div class="hero-actions" aria-label="${tr('แพลนเสริม','Extra itinerary stops')}"><a class="button soft" href="#plan/2026-12-31">${tr('คาเฟ่ Almaty','Almaty cafés')}</a><a class="button soft" href="#plan/2027-01-02">${tr('Doha · เที่ยวช่วงต่อเครื่อง','Doha · Stopover plan')}</a></div>
     ${routeMap()}
     <section class="section weather-section weather-block" aria-labelledby="weather-heading"><div class="section-head"><h2 class="weather-title" id="weather-heading">${icon('snow')} ${tr('อากาศตามเส้นทาง','Weather along the route')}</h2><button class="button soft" type="button" id="refresh-weather">${tr('รีเฟรช','Refresh')}</button></div><p class="weather-summary">${tr('พยากรณ์ได้ล่วงหน้าสูงสุด 16 วัน วันที่ไกลกว่านั้นแสดงอากาศปัจจุบันของจุดหมาย','Forecasts are available up to 16 days ahead. Later cards show current weather at the destination.')}</p><div class="weather-grid">${next.map(weatherCard).join('')}</div><details><summary>${tr('ดูอากาศวันอื่น ๆ','See weather for more dates')}</summary><div class="weather-grid">${other.map(weatherCard).join('')}</div></details><div class="weather-foot"><span id="wx-state" aria-live="polite"></span><span>${tr('เวลาในการ์ดเป็นเวลาท้องถิ่น','Weather cards use local time')} · <a href="#credits">${tr('ภาพประกอบ','Illustrations')}</a> · ${link('https://open-meteo.com/en/docs','Open-Meteo')}</span></div></section>
     <section class="section"><div class="section-head"><div><h2>${tr('จุดเที่ยวหลัก','Places to visit')}</h2><p>${tr('เลือกสถานที่เพื่อเปิดแพลนของวันนั้น','Select a place to open its daily plan.')}</p></div><a class="section-link" href="#plan">${tr('ดูทุกวัน','See all days')}</a></div><div class="gallery">${tile('Shymbulak',tr('20 ธ.ค. · กระเช้าและสกี','20 Dec · Cable car and skiing'),'ski','2026-12-20')}${tile('Charyn Canyon',tr('22 ธ.ค. · Valley of Castles','22 Dec · Valley of Castles'),'canyon','2026-12-22')}${tile('Kaindy Lake',tr('23 ธ.ค. · ทะเลสาบคู่ Saty','23 Dec · Lake near Saty'),'lake','2026-12-23')}${tile('Issyk-Kul',tr('27 ธ.ค. · ชายฝั่งใต้','27 Dec · South shore'),'issyk','2026-12-27')}</div></section>`;
   }
   const wxMeta = (day,place) => `<span>${e(locations[place][0])} · <b data-wx="${day.date}|${place}"></b></span>`;
+  const cafeStops = [
+    ['FIKA', ['18 ธ.ค. หลังเช็กอิน หรือ 31 ธ.ค. สาย ๆ','18 Dec after check-in or late morning on 31 Dec'],
+      ['คาเฟ่สไตล์นอร์ดิกที่ 104 Kabanbay Batyr St. เลือกเป็นร้านหลักถ้าอยากนั่งนาน: ลองกาแฟฟิลเตอร์กับครัวซองต์หรือขนมอบ แล้วค่อยเดินเที่ยวในเมือง','Nordic-style coffee and bakery at 104 Kabanbay Batyr St. Make this your main sit-down café: try filter coffee with a croissant or another pastry before exploring town.'],
+      'https://yandex.com/maps/org/fika/182699996514/'],
+    ['JEL Coffee', ['31 ธ.ค. · พักระหว่างเดิน Arbat','31 Dec · Coffee break on the Arbat walk'],
+      ['ร้านเล็กที่ 92/63 Panfilov St. ใกล้ถนนคนเดิน Zhibek Zholy เหมาะกับคาปูชิโนหรือกาแฟซื้อกลับต่อจาก Ascension Cathedral หรือ Green Bazaar โดยไม่ต้องนั่งรถอ้อม','Small café at 92/63 Panfilov St near the Zhibek Zholy pedestrian street. A practical cappuccino or takeaway stop after Ascension Cathedral or Green Bazaar, without another ride.'],
+      'https://yandex.com/maps/org/jel_coffee/44865777658/'],
+    ['TARY Ayusai', ['19 ธ.ค. · เฉพาะถ้าผ่านจุดแวะกับ Damir','19 Dec · Only if Damir stops at Ayusai'],
+      ['คาเฟ่คาซัคใน Ayusai Visitor Centre ที่ Kokshoky 1A เหมาะกับพักดื่มชาร้อนหลังเที่ยวเขา ให้ Damir เช็กว่าร้านเปิดและมีเวลาแวะ ไม่ต้องทำเป็นทริปแยก','Kazakh-style café in the Ayusai Visitor Centre, Kokshoky 1A. Stop for a hot tea after the mountain outing only if Damir confirms the café is open and there is time; no separate trip needed.'],
+      'https://wikicity.kz/en/biz/tary-ayusay-almaty']
+  ];
+  const dohaStops = [
+    ['06:40–09:00', ['สนามบิน DOH → Plaza Inn Doha','DOH airport → Plaza Inn Doha'],
+      ['เช็กจากแท็กที่ Almaty ว่ากระเป๋าโหลดถึง BKK ก่อนออกจากสนามบินใน Doha จาก T1 ขึ้น Metro สาย Red ไป Msheireb เปลี่ยน Gold ฝั่ง Ras Bu Abboud ลง National Museum แล้วเดินประมาณ 10 นาทีถึงโรงแรม หรือเรียก Karwa/Uber ถ้ามีกระเป๋าหรืออยากประหยัดเวลา','Confirm at Almaty that checked bags are tagged through to BKK. From DOH Terminal 1 take the Red Line to Msheireb, then the Gold Line towards Ras Bu Abboud. Get off at National Museum and walk about 10 minutes, or take Karwa/Uber if carrying bags or short on time.'],
+      'https://visitqatar.com/intl-en/plan-your-trip/getting-around/doha-metro', ['แผนที่รถไฟและค่าโดยสาร','Metro map and fares']],
+    ['09:30–11:30', ['Museum of Islamic Art → Dhow Harbour → Corniche','Museum of Islamic Art → Dhow Harbour → Corniche'],
+      ['เดินหรือเรียกรถสั้น ๆ จากโรงแรมไปพิพิธภัณฑ์ ถ่ายรูปด้านนอกและวิว Skyline จากริมน้ำ แล้วเดินไปท่าเรือ dhow และ Corniche ช่วงใกล้พิพิธภัณฑ์ ถ้าอยากเข้าชมด้านในให้เผื่อเวลาเพิ่มและตัด The Pearl ได้เลย','Walk or take a short ride to the museum. Photograph the building and skyline from the waterfront, then walk to the dhow harbour and nearby Corniche. If you want to visit the galleries, allow more time and drop The Pearl.'],
+      'https://mia.org.qa/en/visit/', ['เวลาพิพิธภัณฑ์และตั๋ว','Museum hours and tickets']],
+    ['12:00–14:30', ['Katara Cultural Village + มื้อกลางวัน','Katara Cultural Village + lunch'],
+      ['จากริมน้ำเรียก Uber/Karwa ตรงไป Katara สะดวกสุด หรือเดินไป Souq Waqif Metro → Gold ไป Msheireb → Red ฝั่ง Lusail ลง Katara เดินดูมัสยิด หอนกพิราบ และอัฒจันทร์ แวะ Chapati & Karak สำหรับชานมกับแป้งแผ่น หรือกินมื้อกลางวันในย่านนี้','A ride straight from the waterfront is simplest. By Metro, walk to Souq Waqif, take Gold to Msheireb and change to a Lusail-bound Red Line train for Katara. Walk past the mosque, pigeon towers and amphitheatre. Have tea and flatbread at Chapati & Karak or sit down for lunch nearby.'],
+      'https://visitqatar.com/intl-en/things-to-do/art-culture/cultural-sites/katara-cultural-village', ['คู่มือ Katara','Katara guide']],
+    ['14:30–16:00', ['The Pearl · แวะได้ถ้าไม่เหนื่อย','The Pearl · Optional'],
+      ['เรียกรถจาก Katara ไป Qanat Quartier ถ้าอยากถ่ายรูปคลองกับตึกสีพาสเทล หรือ Porto Arabia ถ้าอยากเดินริมมารีนา เลือกเพียงจุดเดียว ถ้าเวลาเริ่มแน่นให้ข้ามทั้งย่านแล้วกลับไปพักโรงแรม','Take a ride from Katara to either Qanat Quartier for canals and pastel buildings or Porto Arabia for the marina. Pick one. If you are tired or running late, skip the area and take a hotel break.'],
+      'https://visitqatar.com/intl-en/things-to-do/romantic-getaway/places/the-pearl', ['คู่มือ The Pearl','The Pearl guide']],
+    ['16:30–20:30', ['Souq Waqif · เดินตลาด มื้อเย็น และของฝาก','Souq Waqif · Market, dinner and gifts'],
+      ['จาก The Pearl เรียกรถตรงมาที่ตลาด หรือกลับด้วย Red → Msheireb → Gold ลง Souq Waqif เดินตรอกเครื่องเทศก่อนกินมื้อเย็น ร้านหลักคือ Al Jasra Traditional Food สั่ง machboos ข้าวปรุงเครื่องเทศแบบกาตาร์ ร้านสำรอง Bander Aden สำหรับ fahsa สตูว์เยเมน จากนั้นแวะ Shay Al Shamoos ถ้าเปิด (rigag กับชา karak) และแบ่ง kunafa ที่ Al Aker Sweets','Take a ride directly from The Pearl, or use Red to Msheireb and Gold to Souq Waqif. Browse the spice lanes before dinner. Try Qatari spiced rice (machboos) at Al Jasra Traditional Food; Bander Aden is a backup for Yemeni fahsa stew. Try rigag and karak at Shay Al Shamoos if open, then share kunafa at Al Aker Sweets.'],
+      'https://www.qatartourism.com/en/travel-trade/sales-resources/popular-attractions/souq-waqif', ['คู่มือตลาดและร้านอาหาร','Souq and food guide']],
+    ['20:30–23:30', ['กลับโรงแรม → Hamad International Airport','Hotel → Hamad International Airport'],
+      ['กลับไปเอากระเป๋าและอาบน้ำถ้ามีห้อง เรียก Karwa/Uber ประมาณ 22:50–23:00 ตั้งเป้าถึงอาคารผู้โดยสารประมาณ 23:30 หรือเร็วขึ้นถ้าต้องเช็กอินหรือโหลดกระเป๋าใหม่ เที่ยวบิน QR836 ออก 02:50 ของวันที่ 3 ม.ค.','Collect your bags and shower if you have a room. Call Karwa/Uber around 22:50–23:00 and aim to reach the terminal around 23:30, earlier if you must check in or recheck bags. Flight QR836 departs at 02:50 on 3 Jan.'],
+      'https://www.qatarairways.com/en/hia-hamad-international-airport.html', ['คู่มือสนามบิน','Airport guide']]
+  ];
+  const dohaPins = ['Plaza Inn Doha Al Meena Street', 'Museum of Islamic Art Doha', 'Katara Amphitheatre Doha', 'Qanat Quartier Doha', 'Al Jasra Traditional Food Souq Waqif Doha', 'Hamad International Airport Doha Departures'];
+  function travelNotes(title, intro, rows, sources = []) {
+    return '<section class="section"><div class="section-head"><div><h2>' + e(title) + '</h2><p>' + e(intro) + '</p></div></div><ol class="timeline">' +
+      rows.map(([time,name,body,url,label,pin]) => '<li><div class="slot">' + e(time) + '</div><div><h3>' + e(name) + '</h3><p>' + e(body) + '</p>' +
+        (url ? '<p class="info">' + link(url,label,'section-link') + (pin ? ' · ' + link(mapLink(pin),tr('เปิดพิกัด','Open map pin'),'section-link') : '') + '</p>' : '') + '</div></li>').join('') +
+      '</ol>' + (sources.length ? '<p class="footnote">' + sources.map(([url,label]) => link(url,label,'section-link')).join(' · ') + '</p>' : '') + '</section>';
+  }
+  function almatyCafes() {
+    return travelNotes(tr('คาเฟ่ที่ควรแวะใน Almaty','Almaty cafés worth a stop'),
+      tr('เลือกร้านเดียวถ้าเวลาน้อย: FIKA สำหรับนั่งพัก หรือ JEL ถ้าเดินอยู่แถว Arbat เช็กเวลาเปิด 31 ธ.ค.–1 ม.ค. ก่อนออก','Short on time? Pick FIKA for a sit-down visit or JEL if already near Arbat. Check holiday hours for 31 Dec–1 Jan.'),
+      cafeStops.map(([name,when,body,url]) => [tr(...when),name,tr(...body),url,tr('พิกัดร้าน','Café pin')]),
+      [['https://www.facebook.com/withpatch','Facebook · Withpatch.'],['https://www.facebook.com/jatiewpainai','Facebook · จะเที่ยวไปไหน']]) +
+      '<p class="footnote">' + tr('พบร้านจากโพสต์ Facebook สาธารณะและตรวจพิกัดแยก ส่วน TikTok ยังเปิดคลิปที่ค้นเจอเพื่อยืนยันไม่ได้','The café shortlist comes from public Facebook posts with separately checked locations. TikTok clips could not be verified.') + '</p>';
+  }
+  function dohaGuide() {
+    return travelNotes(tr('Doha 20 ชั่วโมง · เที่ยวเอง 2 ม.ค.','Doha in 20 hours · Self-guided on 2 Jan'),
+      tr('เวลา Doha (UTC+3) · ใช้จุดแวะจาก Discover Doha และ Flavours of Qatar ไม่ต้องจองทัวร์ · Metro ชั้น Standard ใช้ Day Pass 6 QAR/คน','Doha time (UTC+3). Self-guided, inspired by Discover Doha and Flavours of Qatar. Standard Metro day pass: QAR 6 per person.'),
+      dohaStops.map(([time,name,body,url,label],i) => [time,tr(...name),tr(...body),url,tr(...label),dohaPins[i]]),
+      [['https://www.discoverqatar.qa/en-us/discover-doha', 'Discover Doha'],['https://www.discoverqatar.qa/discover-the-flavours-of-qatar/overview','Flavours of Qatar'],['https://www.facebook.com/journeywithpimpatty','Facebook · Journey with Pimpatty']]) +
+      travelNotes(tr('โรงแรมและของฝาก','Hotel and souvenirs'),
+      tr('คอนเฟิร์มห้องเช้าก่อนล็อกโรงแรม และเคลียร์เรื่องเกตก่อนเดินซื้อของที่สนามบิน','Confirm morning room access before committing to the hotel, and check the gate before airport shopping.'),[
+        [tr('พักกลางวัน','Day-use'), 'Plaza Inn Doha', tr('ตัวเลือกหลักบน Al Meena St, Old Salata ใกล้ย่านเมืองเก่า ยังไม่ถือว่าจอง ให้ขอห้องประมาณ 08:00–22:00 วันที่ 2 ม.ค. และถามราคารวมกับฝากกระเป๋า ถ้าไม่รับเช้าลอง The Royal Riviera เฉพาะเมื่อยืนยันเวลาได้ หรือขอฝากกระเป๋าแล้วเที่ยวก่อน','First choice on Al Meena St, Old Salata. Not marked booked. Request a room roughly 08:00–22:00 on 2 Jan and confirm the total and luggage storage. If it cannot confirm morning access, check The Royal Riviera for the same hours, or ask about luggage storage and start sightseeing.'),'https://www.plazainn.com.qa/en/',tr('โรงแรม','Hotel website')],
+        [tr('ซื้อในเมือง','Buy in town'),'Souq Waqif',tr('ซื้ออินทผลัมหรือคุกกี้ไส้อินทผลัม maamoul แบบปิดกล่องไว้แจก ถ้าอยากได้ของชิ้นเล็กเพิ่มเลือกเครื่องเทศบรรจุฉลากหรือของที่ระลึกลายกาตาร์ เทียบราคาที่ตลาดก่อน','Pick up boxed dates or date-filled maamoul cookies to share. For something small, choose labelled packaged spices or a Qatar-themed souvenir. Compare prices at the market first.'),'https://visitqatar.com/intl-en/about-qatar/traditions/dates',tr('แหล่งซื้ออินทผลัม','Where to buy dates')],
+        [tr('หลังผ่าน ตม. และตรวจความปลอดภัย','After passport control and security'),'Hamad International Airport',tr('เลือก Qinwan อินทผลัมสอดไส้แบบกล่อง ถ้าอยากได้ของฝากพรีเมียมหรือยังไม่ได้ซื้อในเมือง ไม่จำเป็นต้องซื้อซ้ำ เช็กเกตและเวลา boarding ก่อน ถ้าอยู่ฝั่งใกล้เกตค่อยแวะถ่าย Lamp Bear หรือสวนในอาคาร The Orchard ไม่ต้องเดินข้ามเทอร์มินัลเพื่อเก็บทั้งสองจุด','Choose boxed Qinwan filled dates for a premium or last-minute gift; no need to buy them again if you already shopped in town. Confirm the gate and boarding time first. Photograph Lamp Bear or see The Orchard indoor garden if near your gate; do not cross the terminal just to see both.'),'https://visitqatar.com/intl-en/plan-your-trip/guides/female-travel/best-shopping-experiences-for-female-travellers',tr('Qinwan ที่สนามบิน','Qinwan at the airport')]
+      ],[['https://qm.org.qa/en/visit/public-art/airport/','HIA · Airport art'],['https://qna.org.qa/en/news/news-details?date=3%2F06%2F2025&id=hia-inaugurates-permanent-wildlife-sculpture-collection','HIA · The Orchard']]);
+  }
+  function cityNotes(day) {
+    return day.date === '2027-01-02' ? dohaGuide() :
+      ['2026-12-18','2026-12-19','2026-12-31','2027-01-01'].includes(day.date) ? almatyCafes() : '';
+  }
   function plan(date) {
     const day = byDate.get(date) || dateFocus();
     const tabs = days.map(d=>`<button type="button" role="tab" aria-selected="${d===day}" data-date="${d.date}" id="tab-${d.date}" aria-controls="day-panel" tabindex="${d===day?0:-1}">${shortDate(d.date)}</button>`).join('');
     const sleep = day.slots.at(-1)[5];
     return page(tr(...pages.plan),tr('เวลาและจุดแวะเป็นแผนโดยประมาณตามเวลาท้องถิ่น','Approximate schedule and stops, in local time.'),`<div class="day-tabs" role="tablist" aria-label="${tr('วันเดินทาง','Travel dates')}">${tabs}</div>
     <div role="tabpanel" id="day-panel" aria-labelledby="tab-${day.date}" tabindex="0"><div class="day-summary">${day.picture?photo(day.picture):''}<p>${longDate(day.date)}</p><h2>${e(tr(...day.title))}</h2><div class="day-meta">${wxMeta(day,day.location)}${day.also?wxMeta(day,day.also):''}<span>${e(sleep)}</span></div></div>
-    <ol class="timeline">${day.slots.map(([,time,place,activity,mode,,note,status,recommended])=>`<li><div class="slot">${e(time)}</div><div><h3>${e(place)}</h3><p>${e(activity)}</p><p class="info">${chip(status)}</p><details class="info"><summary>${tr('การเดินทางและสิ่งที่ต้องเช็ก','Transport and what to check')}</summary><p>${e(mode)}</p><p>${e(note)}</p><p>${e(recommended)}</p>${place.includes('→')?'':link(mapLink(place),tr('เปิดใน Google Maps','Open in Google Maps'),'source-link')}</details></div></li>`).join('')}</ol></div>`);
+    <ol class="timeline">${day.slots.map(([,time,place,activity,mode,,note,status,recommended])=>`<li><div class="slot">${e(time)}</div><div><h3>${e(place)}</h3><p>${e(activity)}</p><p class="info">${chip(status)}</p><details class="info"><summary>${tr('การเดินทางและสิ่งที่ต้องเช็ก','Transport and what to check')}</summary><p>${e(mode)}</p><p>${e(note)}</p><p>${e(recommended)}</p>${place.includes('→')?'':link(mapLink(place),tr('เปิดใน Google Maps','Open in Google Maps'),'source-link')}</details></div></li>`).join('')}</ol>${cityNotes(day)}</div>`);
   }
   function stays() {
     return page(tr(...pages.stays),tr('14 คืน · 8 ที่พัก · เรียงตามวันเช็กอิน','14 nights · 8 stays · In check-in order'),`
