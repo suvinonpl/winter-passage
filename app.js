@@ -51,11 +51,12 @@
   const days = [...grouped].map(([date,slots],i) => ({date,slots,title:[dayMeta[i][0],extras.englishDays[i]],location:dayMeta[i][1],picture:dayMeta[i][2],also:dayMeta[i][3]}));
   const byDate = new Map(days.map(d => [d.date,d]));
   const pages = {
-    home:['ภาพรวมทริป','Trip overview'], plan:['แพลนรายวัน','Daily plan'], stays:['ที่พัก','Stays'],
+    home:['ภาพรวมทริป','Trip overview'], plan:['แพลนรายวัน','Daily plan'], highlights:['ที่เที่ยวแนะนำ','Sightseeing highlights'], stays:['ที่พัก','Stays'],
     transport:['การเดินทาง','Transport'], budget:['ค่าใช้จ่าย','Budget'], checklist:['ก่อนเดินทาง','Before departure'],
     credits:['ที่มาภาพและข้อมูล','Image and data credits']
   };
   const symbols = {home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/>',bed:'<path d="M3 18V6m18 12v-5a2 2 0 0 0-2-2H3m0 5h18M7 11V8h4v3"/>',car:'<path d="M4 16v3m16-3v3M3 9l2 2m16-2-2 2M3 16h18v-3l-2-2-2-5H7l-2 5-2 2zm4-2h1m8 0h1"/>',wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 8V6l15-3v3m3 5h-5v5h5m-3-2.5h.01"/>',check:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="m8 12 2.5 2.5L16 9"/>',snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 3 3-3m-6 16 3-3 3 3M3 10l4 1 1-4m8 10 1-4 4 1m-18 0 4-1 1 4m8-10 1 4 4-1"/>'};
+  symbols.pin = '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[name]}</svg>`;
   for (const node of document.querySelectorAll('[data-icon]')) node.outerHTML = icon(node.dataset.icon);
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -343,7 +344,12 @@
     return page(tr(...pages.credits),tr('ภาพถ่ายสถานที่และแหล่งข้อมูลของแพลน','Photo credits and sources for the trip plan'),`<ul class="credit-list">${Object.values(pictures).map(([title,,,file,author,license,url])=>`<li>${link(src(file),title)} · ${e(author)} · ${url?link(url,license):e(license)}</li>`).join('')}<li>${link('https://github.com/suvinonpl/winter-passage/blob/main/IMAGE-CREDITS.md',tr('เครดิตภาพประกอบสภาพอากาศ','Weather image credits'))}</li><li>${link('https://www.naturalearthdata.com/downloads/50m-cultural-vectors/','Natural Earth')} · ${tr('ข้อมูลเขตแดนและภูมิประเทศในแผนที่','Map boundaries and geographic data')}</li><li>${link(source,'Christmas Trip 2026–27 Plan')} · ${tr('ข้อมูลแผน ที่พัก ค่าใช้จ่าย และสถานะ ณ','Itinerary, hotel, budget and status information as of')} ${e(trip.asOf)}</li><li>${link('https://open-meteo.com/en/docs','Open-Meteo')} · ${tr('พยากรณ์สูงสุด 16 วัน แสดงตามเวลาท้องถิ่นของแต่ละจุด','Forecasts up to 16 days, in the destination’s local time')}</li></ul>`);
   }
 
-  const renderers = {home,plan,stays,transport,budget,checklist,credits};
+  function highlights(region) {
+    return typeof window.renderWinterHighlights === 'function'
+      ? window.renderWinterHighlights(region,{tr,e,mapLink,link,photo,shortDate,page})
+      : page(tr(...pages.highlights),tr('โหลดรายการที่เที่ยวไม่ได้ ลองเปิดหน้าอีกครั้ง','Highlights could not load. Please try reloading.'),'');
+  }
+  const renderers = {home,plan,highlights,stays,transport,budget,checklist,credits};
   const languageSelect = document.querySelector('#site-language');
   let focusDate = '';
   function render() {
